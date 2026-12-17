@@ -1267,3 +1267,23 @@ KeyboardShortcutPrompt:
   End: Seek to the end of the video
   Skip to Next Video: Skip to the next video in a playlist or next recommended video
   Skip to Previous Video: Skip to the previous video in a playlist
+LinkWithTv:
+  Settings Title: Link with TV code
+  Tile: Link with TV code
+  Enable: Allow the YouTube app on your phone to control FreeTube
+  Instructions: 'In the YouTube app on your phone, open Settings → Watch on TV → Link with TV code and enter:'
+  Show Code: Show TV code
+  New Code: New code
+  Remove All Devices: Remove all devices
+  Devices Removed: All linked devices were removed
+  Code Error: Could not get a TV code. Check your connection and try again.
+  Status:
+    Disabled: Not linked
+    Connecting: Connecting…
+    Listening: Ready, waiting for your phone
+    Error: Connection problem, retrying…
+TvMode:
+  Enable: TV mode (large interface controlled with arrow keys or a remote)
+  Tooltip: Shows a simplified, large home screen and hides the side and top bars. Use the arrow keys to move, Enter to select and Escape to go back.
+  Exit: Exit TV mode
+  Search: Search

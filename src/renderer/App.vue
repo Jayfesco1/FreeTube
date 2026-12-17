@@ -131,6 +131,8 @@ import { translateWindowTitle } from './helpers/strings'
 import { loadLocale } from './i18n/index'
 import { getLocalClip } from './helpers/api/local.js'
 import { getClipInvidious } from './helpers/api/invidious.js'
+import { initLoungeBridge } from './lounge/loungeBridge'
+import { initTvMode } from './tv/tvMode'
 
 const route = useRoute()
 const router = useRouter()
@@ -200,6 +202,8 @@ onMounted(async () => {
       document.addEventListener('click', handleClick)
       document.addEventListener('auxclick', handleAuxClick)
       enableOpenUrl()
+      initLoungeBridge()
+      initTvMode()
       store.dispatch('getExternalPlayerCmdArgumentsData')
     }
 

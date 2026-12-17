@@ -49,7 +49,17 @@ const IpcChannels = {
   WRITE_TO_DEFAULT_FOLDER: 'write-to-default-folder',
 
   OPEN_IN_EXTERNAL_PLAYER: 'open-in-external-player',
-  OPEN_IN_EXTERNAL_PLAYER_RESULT: 'open-in-external-player-result'
+  OPEN_IN_EXTERNAL_PLAYER_RESULT: 'open-in-external-player-result',
+
+  LOUNGE_GET_STATE: 'lounge-get-state',
+  LOUNGE_SET_ENABLED: 'lounge-set-enabled',
+  LOUNGE_GET_PAIRING_CODE: 'lounge-get-pairing-code',
+  LOUNGE_RESET: 'lounge-reset',
+  LOUNGE_COMMAND: 'lounge-command',
+  LOUNGE_STATUS: 'lounge-status',
+  LOUNGE_POST_NOW_PLAYING: 'lounge-post-now-playing',
+  LOUNGE_POST_STATE: 'lounge-post-state',
+  LOUNGE_POST_VOLUME: 'lounge-post-volume'
 }
 
 const DBActions = {

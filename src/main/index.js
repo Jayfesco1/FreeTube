@@ -31,6 +31,7 @@ import packageDetails from '../../package.json'
 import { handleOpenInExternalPlayer } from './externalPlayer'
 import { generatePoToken } from './poTokenGenerator'
 import { isFreeTubeUrl } from './utils'
+import { registerLoungeHandlers } from './lounge'
 
 const brotliDecompressAsync = promisify(brotliDecompress)
 
@@ -1266,6 +1267,8 @@ function runApp() {
       startupUrl = null
     }
   })
+
+  registerLoungeHandlers({ getWindow: () => mainWindow })
 
   function relaunch() {
     if (process.env.NODE_ENV === 'development') {

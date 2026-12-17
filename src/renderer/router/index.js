@@ -14,6 +14,7 @@ import Channel from '../views/Channel/Channel.vue'
 import Watch from '../views/Watch/Watch.vue'
 import Hashtag from '../views/Hashtag/Hashtag.vue'
 import Post from '../views/Post.vue'
+import TvHome from '../views/TvHome/TvHome.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -134,6 +135,14 @@ const router = createRouter({
         title: 'Hashtag'
       },
       component: Hashtag
+    },
+    {
+      path: '/tv',
+      name: 'tv',
+      meta: {
+        title: 'TV Mode'
+      },
+      component: TvHome
     },
     {
       path: '/post/:id',

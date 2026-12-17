@@ -271,6 +271,41 @@ export default {
     }
   },
 
+  // --- "Link with TV code" (YouTube Lounge receiver) -------------------------
+
+  /** @returns {Promise<{ enabled: boolean, status: string }>} */
+  loungeGetState: () => ipcRenderer.invoke(IpcChannels.LOUNGE_GET_STATE),
+
+  /** @param {boolean} enabled */
+  loungeSetEnabled: (enabled) => ipcRenderer.invoke(IpcChannels.LOUNGE_SET_ENABLED, enabled),
+
+  /** @returns {Promise<{ code?: string, error?: string }>} */
+  loungeGetPairingCode: () => ipcRenderer.invoke(IpcChannels.LOUNGE_GET_PAIRING_CODE),
+
+  loungeReset: () => ipcRenderer.invoke(IpcChannels.LOUNGE_RESET),
+
+  /** @param {(item: { index: number, name: string, payload: any }) => void} handler */
+  loungeOnCommand: (handler) => {
+    ipcRenderer.on(IpcChannels.LOUNGE_COMMAND, (_, item) => { handler(item) })
+  },
+
+  /** @param {(status: string) => void} handler */
+  loungeOnStatus: (handler) => {
+    ipcRenderer.on(IpcChannels.LOUNGE_STATUS, (_, status) => { handler(status) })
+  },
+
+  loungePostNowPlaying: (videoId, positionMs, durationMs) => {
+    ipcRenderer.send(IpcChannels.LOUNGE_POST_NOW_PLAYING, videoId, positionMs, durationMs)
+  },
+
+  loungePostState: (positionMs, durationMs, isPlaying) => {
+    ipcRenderer.send(IpcChannels.LOUNGE_POST_STATE, positionMs, durationMs, isPlaying)
+  },
+
+  loungePostVolume: (volume, muted) => {
+    ipcRenderer.send(IpcChannels.LOUNGE_POST_VOLUME, volume, muted)
+  },
+
   /**
    * @param {(event: number, data: any) => void} handler
    */

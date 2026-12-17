@@ -1,0 +1,27 @@
+/* TV mode: 10-foot UI. Only active while `.tvMode` is set. */
+
+.tvMode .topNav,
+.tvMode .sideNav {
+  display: none !important;
+}
+
+.tvMode .routerView {
+  margin-block: 24px;
+  margin-inline: 40px;
+}
+
+.tvMode {
+  font-size: 1.1em;
+}
+
+/* always show a strong focus indicator */
+.tvMode :focus-visible,
+.tvMode .app:not(.hideOutlines) :focus {
+  outline: 4px solid var(--accent-color) !important;
+  outline-offset: 3px;
+}
+
+.tvMode.tvCursorHidden,
+.tvMode.tvCursorHidden * {
+  cursor: none !important;
+}

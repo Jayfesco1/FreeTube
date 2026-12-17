@@ -172,6 +172,7 @@ import SubscriptionSettings from '../../components/SubscriptionSettings/Subscrip
 import PrivacySettings from '../../components/PrivacySettings.vue'
 import DataSettings from '../../components/DataSettings/DataSettings.vue'
 import DistractionSettings from '../../components/DistractionSettings/DistractionSettings.vue'
+import LinkWithTvSettings from '../../components/LinkWithTv/LinkWithTvSettings.vue'
 import ProxySettings from '../../components/ProxySettings/ProxySettings.vue'
 import SponsorBlockSettings from '../../components/SponsorBlockSettings.vue'
 import ParentalControlSettings from '../../components/ParentalControlSettings.vue'
@@ -291,6 +292,14 @@ const settingsComponentsData = computed(() => {
       icon: ['fas', 'key'],
       component: PasswordSettings
     },
+    ...(process.env.IS_ELECTRON
+      ? [{
+          type: 'link-with-tv',
+          title: t('LinkWithTv.Settings Title'),
+          icon: ['fas', 'link'],
+          component: LinkWithTvSettings
+        }]
+      : []),
     ...(process.env.IS_ELECTRON
       ? [{
           type: 'experimental',
